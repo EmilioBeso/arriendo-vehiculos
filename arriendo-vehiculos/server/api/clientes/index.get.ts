@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // trae todos los clientes de la base de datos (clientes son arriendos agrupados por rut)
   await requireUserSession(event);
 
   // se agrupa por clienteRut para obtener una fila por cliente ya que los datos del cliente viven dentro de Arriendos

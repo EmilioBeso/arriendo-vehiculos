@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // edita un vehículo en la base de datos (solo para administradores)
   await requireAdmin(event);
 
   const id = Number(getRouterParam(event, "id"));

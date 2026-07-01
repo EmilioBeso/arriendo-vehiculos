@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
+// recibe una imagen y se guarda en el disco del servidor, devolviendo la ruta de acceso a la imagen
 // que solo se permitan ciertos tipos de archivos
 const EXTENSIONES_PERMITIDAS: Record<string, string> = {
   "image/jpeg": "jpg",

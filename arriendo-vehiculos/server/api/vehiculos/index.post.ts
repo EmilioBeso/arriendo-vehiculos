@@ -1,5 +1,6 @@
 export default defineEventHandler(async (event) => {
   await requireAdmin(event);
+  // crea un vehículo en la base de datos (solo para administradores)
 
   const { patente, marca, modelo, foto, tipoId } = await readBody(event);
 // validar que todos los campos del vehículo estén presentes

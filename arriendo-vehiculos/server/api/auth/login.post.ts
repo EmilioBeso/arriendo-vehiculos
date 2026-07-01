@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+// verificar credenciales de usuario y crear sesión
 
 export default defineEventHandler(async (event) => {
   // obtener rut y password que ingresó el usuario

@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // elimina un usuario de la base de datos asegurando que no sea el mismo administrador que está haciendo la solicitud (solo para administradores)
   const admin = await requireAdmin(event);
 
   const rut = getRouterParam(event, "rut");

@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // cambia el perfil de un usuario en la base de datos (solo para administradores)
   await requireAdmin(event);
 
   const rut = getRouterParam(event, "rut");

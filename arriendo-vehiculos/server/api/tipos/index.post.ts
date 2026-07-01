@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // crear un tipo de vehículo en la base de datos (solo para administradores)
   await requireAdmin(event);
 
   const { nombre, valorArriendoDiario } = await readBody(event);

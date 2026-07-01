@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // registra la entrega de un arriendo en la base de datos
   await requireUserSession(event);
 
   const id = Number(getRouterParam(event, "id"));

@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // elimina un vehículo de la base de datos asegurando que no tenga arriendos asociados (solo para administradores)
   await requireAdmin(event);
 
   const id = Number(getRouterParam(event, "id"));

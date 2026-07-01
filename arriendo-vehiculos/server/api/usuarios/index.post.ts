@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+// crear un usuario en la base de datos y lo hashea(solo para administradores)
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event);

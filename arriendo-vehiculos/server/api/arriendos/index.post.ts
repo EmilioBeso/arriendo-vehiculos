@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // crea un nuevo arriendo en la base de datos
   const { user } = await requireUserSession(event); // ejecutivo o administrador
 
   const {

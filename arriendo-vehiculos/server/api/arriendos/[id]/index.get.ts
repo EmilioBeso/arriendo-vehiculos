@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // trae un arriendo específico de la base de datos
   await requireUserSession(event);
 
   const id = Number(getRouterParam(event, "id"));

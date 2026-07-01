@@ -1,4 +1,5 @@
 export default defineEventHandler(async (event) => {
+  // trae a un cliente específico de la base de datos (clientes son arriendos agrupados por rut)
   await requireUserSession(event);
 
   const rut = getRouterParam(event, "rut");

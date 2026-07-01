@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+// cambiar la contraseña de un usuario en la base de datos (solo para administradores)
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event);
