@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ---------------------------------------------------------------
+// Sistema de Arriendo de Vehículos
+// 5 tablas: Perfiles, Usuarios, Tipos, Vehiculos, Arriendos
+// ---------------------------------------------------------------
+
+model Perfil {
+  id       Int       @id @default(autoincrement())
+  nombre   String    @unique @db.VarChar(20) // "Administrador" | "Ejecutivo"
+  usuarios Usuario[]
+}
+
+model Usuario {
+  rut            String    @id @db.VarChar(12)
+  password       String    @db.VarChar(60)
+  nombreCompleto String    @db.VarChar(100)
+  activo         Boolean   @default(true)
+  perfilId       Int
+  perfil         Perfil    @relation(fields: [perfilId], references: [id])
+  arriendos      Arriendo[]
+}
+
+model Tipo {
+  id                  Int        @id @default(autoincrement())
+  nombre              String     @unique @db.VarChar(40) // Sedán, SUV, Moto, etc.
+  valorArriendoDiario Int // tarifa diaria en CLP
+  vehiculos           Vehiculo[]
+}
+
+model Vehiculo {
+  id        Int        @id @default(autoincrement())
+  patente   String     @unique @db.VarChar(10)
+  marca     String     @db.VarChar(50)
+  modelo    String     @db.VarChar(50)
+  foto      String     @db.VarChar(255) // ruta/URL de la fotografía del vehículo
+  estado    String     @default("disponible") @db.VarChar(20) // disponible | arrendado | en mantenimiento | de baja
+  tipoId    Int
+  tipo      Tipo       @relation(fields: [tipoId], references: [id])
+  arriendos Arriendo[]
+}
+
+model Arriendo {
+  id Int @id @default(autoincrement())
+
+  // datos del cliente (el cliente NO es usuario del sistema, se guarda aquí mismo)
+  clienteRut            String @db.VarChar(12)
+  clienteNombreCompleto String @db.VarChar(100)
+  clienteTelefono       String @db.VarChar(20)
+
+  vehiculoId Int
+  vehiculo   Vehiculo @relation(fields: [vehiculoId], references: [id])
+
+  usuarioRut String
+  usuario    Usuario @relation(fields: [usuarioRut], references: [rut])
+
+  // fechas planificadas (el "contrato")
+  fechaInicio   DateTime
+  fechaTermino  DateTime
+
+  // momentos reales de entrega y recepción
+  fechaHoraEntrega   DateTime?
+  fotoEntrega        String?   @db.VarChar(255)
+  fechaHoraRecepcion DateTime?
+  fotoRecepcion      String?   @db.VarChar(255)
+
+  valorArriendo Int // calculado: valorArriendoDiario del tipo * cantidad de días
+
+  @@index([clienteRut])
+  @@index([vehiculoId])
+  @@index([usuarioRut])
+}
